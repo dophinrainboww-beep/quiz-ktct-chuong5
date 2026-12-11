@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz Chương 5 — Kinh tế thị trường định hướng xã hội chủ nghĩa và các quan hệ lợi ích kinh tế ở Việt Nam — Kinh tế chính trị Mác – Lênin</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background: #f2f5fa; color: #1c2733; min-height: 100vh; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 16px; }
+  header { text-align: center; padding: 22px 10px 8px; }
+  header h1 { font-size: 22px; color: #1f3b63; }
+  header p { color: #5a6b80; font-size: 14px; margin-top: 6px; }
+  .card { background: #fff; border-radius: 14px; box-shadow: 0 2px 10px rgba(31,59,99,.08); padding: 20px; margin-top: 14px; }
+  .btn { display: inline-block; border: none; cursor: pointer; background: #1f6fd6; color: #fff; font-size: 16px; font-weight: 600; padding: 12px 22px; border-radius: 10px; }
+  .btn:hover { background: #185cb4; }
+  .btn.ghost { background: #e8eef7; color: #1f3b63; }
+  .btn.ghost:hover { background: #d7e2f2; }
+  .btn:disabled { opacity: .45; cursor: default; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .spread { justify-content: space-between; }
+  label.opt-mode { display: flex; gap: 8px; align-items: center; background: #f2f5fa; border: 2px solid #dbe4f0; border-radius: 10px; padding: 12px 14px; cursor: pointer; flex: 1; min-width: 200px; }
+  label.opt-mode input { accent-color: #1f6fd6; width: 18px; height: 18px; }
+  .chk { display: flex; gap: 8px; align-items: center; font-size: 15px; cursor: pointer; }
+  .chk input { accent-color: #1f6fd6; width: 18px; height: 18px; }
+  .progress { height: 10px; background: #e3eaf4; border-radius: 6px; overflow: hidden; margin: 10px 0 4px; }
+  .progress > div { height: 100%; background: #1f6fd6; width: 0%; transition: width .25s; }
+  .meta { font-size: 14px; color: #5a6b80; display: flex; justify-content: space-between; }
+  .qtext { font-size: 18px; font-weight: 700; line-height: 1.45; margin: 12px 0 16px; }
+  .answers { display: grid; gap: 10px; }
+  .ans { text-align: left; width: 100%; background: #f7f9fc; border: 2px solid #dbe4f0; border-radius: 10px; padding: 13px 15px; font-size: 16px; cursor: pointer; line-height: 1.4; color: #1c2733; -webkit-text-fill-color: #1c2733; opacity: 1; }
+  .ans:disabled { opacity: 1; color: #1c2733; -webkit-text-fill-color: #1c2733; }
+  .ans:hover { border-color: #1f6fd6; }
+  .ans.sel { border-color: #1f6fd6; background: #e8f1fd; }
+  .ans.right { border-color: #1d9d55; background: #e5f7ec; }
+  .ans.wrong { border-color: #d63b3b; background: #fdecec; }
+  .ans .tag { font-weight: 700; margin-right: 8px; color: #1f3b63; }
+  .feedback { margin-top: 14px; font-size: 15px; padding: 12px 14px; border-radius: 10px; display: none; }
+  .feedback.ok { display: block; background: #e5f7ec; color: #146c3c; }
+  .feedback.bad { display: block; background: #fdecec; color: #9c2222; }
+  .note { margin-top: 10px; font-size: 13.5px; color: #8a6d1a; background: #fff7dd; border-radius: 8px; padding: 10px 12px; display: none; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)); gap: 6px; margin-top: 12px; }
+  .grid button { border: 1.5px solid #c9d6e8; background: #fff; border-radius: 8px; padding: 8px 0; font-size: 14px; cursor: pointer; }
+  .grid button.done { background: #1f6fd6; color: #fff; border-color: #1f6fd6; }
+  .grid button.cur { outline: 3px solid #f2b01e; }
+  .grid button.bad { background: #d63b3b; border-color: #d63b3b; color: #fff; }
+  .score { text-align: center; }
+  .score .big { font-size: 44px; font-weight: 800; color: #1f3b63; }
+  .review { margin-top: 14px; }
+  .review .item { border-top: 1px solid #e3eaf4; padding: 12px 0; }
+  .review .item b { color: #1f3b63; }
+  .yours { color: #d63b3b; } .correct { color: #1d9d55; font-weight: 600; }
+  .hidden { display: none !important; }
+  .center { text-align: center; }
+  .mt { margin-top: 16px; }
+  .homebtn { position: fixed; top: 12px; right: 12px; width: 46px; height: 46px; border-radius: 50%; border: none; background: #1f6fd6; color: #fff; cursor: pointer; box-shadow: 0 2px 8px rgba(31,59,99,.25); display: flex; align-items: center; justify-content: center; z-index: 50; }
+  .homebtn:hover { background: #185cb4; }
+  .homebtn svg { width: 24px; height: 24px; fill: #fff; }
+  .hist { margin-top: 16px; border-top: 1px solid #e3eaf4; padding-top: 12px; }
+  .hist h3 { font-size: 15px; color: #1f3b63; margin-bottom: 8px; }
+  .hist .hrow { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; padding: 6px 0; border-bottom: 1px dashed #e3eaf4; }
+  .hist .hrow:last-child { border-bottom: none; }
+  .breakdown { font-size: 17px; font-weight: 700; margin-top: 8px; }
+  .breakdown .ok { color: #1d9d55; } .breakdown .bad { color: #d63b3b; } .breakdown .skip { color: #5a6b80; }
+</style>
+</head>
+<body>
+<button class="homebtn" id="btnHome" onclick="goHome()" title="Về trang đầu" aria-label="Về trang đầu"><svg viewBox="0 0 24 24"><path d="M12 3l9 8h-3v9a1 1 0 0 1-1 1h-4v-6H11v6H7a1 1 0 0 1-1-1v-9H3z"/></svg></button>
+<div class="wrap">
+  <header>
+    <h1>Quiz Chương 5 — Kinh tế thị trường định hướng xã hội chủ nghĩa và các quan hệ lợi ích kinh tế ở Việt Nam</h1>
+    <p>65 câu trắc nghiệm — làm trực tiếp trên trang này, chấm điểm ngay</p>
+  </header>
+
+  <!-- START -->
+  <div class="card" id="screen-start">
+    <h2 style="font-size:18px;margin-bottom:12px;">Chọn chế độ làm bài</h2>
+    <div class="row">
+      <label class="opt-mode"><input type="radio" name="mode" value="practice" checked>
+        <span><b>Luyện tập</b><br><small>Biết đúng/sai ngay sau mỗi câu</small></span></label>
+      <label class="opt-mode"><input type="radio" name="mode" value="exam">
+        <span><b>Thi thử</b><br><small>Làm hết 65 câu, nộp bài mới chấm (tối đa 65 phút)</small></span></label>
+    </div>
+    <div class="row mt">
+      <label class="chk"><input type="checkbox" id="shuffleQ"> Trộn thứ tự câu hỏi</label>
+      <label class="chk"><input type="checkbox" id="shuffleA"> Trộn thứ tự đáp án</label>
+    </div>
+    <div class="center mt">
+      <button class="btn" onclick="startQuiz()">Bắt đầu làm bài</button>
+    </div>
+    <div class="hist hidden" id="histStart"></div>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="card hidden" id="screen-quiz">
+    <div class="meta"><span id="counter">Câu 1/65</span><span id="timer"></span><span id="scoreLive"></span></div>
+    <div class="progress"><div id="bar"></div></div>
+    <div class="qtext" id="qtext"></div>
+    <div class="answers" id="answers"></div>
+    <div class="feedback" id="feedback"></div>
+    <div class="note" id="qnote"></div>
+    <div class="row spread mt">
+      <button class="btn ghost" id="btnPrev" onclick="go(-1)">← Câu trước</button>
+      <button class="btn ghost" id="btnGrid" onclick="toggleGrid()">Danh sách câu</button>
+      <button class="btn" id="btnNext" onclick="go(1)">Câu tiếp →</button>
+    </div>
+    <div class="grid hidden" id="grid"></div>
+    <div class="center mt">
+      <button class="btn hidden" id="btnSubmit" onclick="submitQuiz()">Nộp bài &amp; xem kết quả</button>
+    </div>
+  </div>
+
+  <!-- RESULT -->
+  <div class="card hidden" id="screen-result">
+    <div class="score">
+      <div class="big" id="finalScore">0/65</div>
+      <p class="breakdown" id="finalBreakdown"></p>
+      <p id="finalMsg" style="margin-top:6px;color:#5a6b80;"></p>
+    </div>
+    <div class="row center mt" style="justify-content:center;">
+      <button class="btn" onclick="location.reload()">Làm lại từ đầu</button>
+      <button class="btn ghost hidden" id="btnRetryWrong" onclick="retryWrong()">Làm lại các câu sai</button>
+    </div>
+    <div class="hist hidden" id="histResult"></div>
+    <div class="review" id="review"></div>
+    <p class="breakdown center" id="finalBreakdown2"></p>
+  </div>
+</div>
+
+<script>
+const DATA = [{"n": 1, "q": "Sở hữu bao hàm nội dung về:", "options": {"A": "Nội dung kinh tế", "B": "Nội dung pháp lý", "C": "Nội dung kinh tế, nội dung pháp lý", "D": "Tất cả đều sai"}, "answer": "C"}, {"n": 2, "q": "Điền vào chỗ trống: \"Lợi ích kinh tế mang tính ... và là động lực mạnh mẽ để phát triển kinh tế - xã hội\"", "options": {"A": "Chủ quan", "B": "Khách quan", "C": "Cả chủ quan và khách quan", "D": "Cấp bách"}, "answer": "B"}, {"n": 3, "q": "Mối quan hệ giữa các chủ thể về lợi ích kinh tế:", "options": {"A": "Thống nhất với nhau", "B": "Mâu thuẫn với nhau", "C": "Vừa thống nhất, vừa mâu thuẫn với nhau", "D": "Tương trợ lẫn nhau"}, "answer": "C"}, {"n": 4, "q": "Các nhân tố ảnh hưởng đến quan hệ lợi ích kinh tế", "options": {"A": "Trình độ phát triển của lực lượng sản xuất", "B": "Địa vị của chủ thể trong hệ thống quan hệ sản xuất xã hội", "C": "Chính sách phân phối thu nhập của nhà nước", "D": "Tất cả đều đúng"}, "answer": "D"}, {"n": 5, "q": "Điền vào chỗ trống: \"Lợi ích kinh tế là ... của các chủ thể và hoạt động kinh tế - xã hội\":", "options": {"A": "Động lực trực tiếp", "B": "Động lực", "C": "Nền tảng", "D": "Cơ sở"}, "answer": "A"}, {"n": 6, "q": "Vai trò của lợi ích kinh tế là:", "options": {"A": "Là động lực trực tiếp của các chủ thể và hoạt động kinh tế - xã hội", "B": "Là cơ sở thúc đẩy sự phát triển các lợi ích khác", "C": "Là động lực trực tiếp của các chủ thể và hoạt động kinh tế - xã hội; Là cơ sở thúc đẩy sự phát triển các lợi ích khác", "D": "Thúc đẩy các mâu thuẫn xã hội nảy sinh"}, "answer": "C"}, {"n": 7, "q": "Sự khác biệt cơ bản của kinh tế thị trường định hướng xã hội chủ nghĩa với kinh tế thị trường tư bản chủ nghĩa là:", "options": {"A": "Về mục tiêu", "B": "Về quan hệ sở hữu", "C": "Về tổ chức quản lý", "D": "Về quan hệ đối ngoại"}, "answer": "A"}, {"n": 8, "q": "Mục tiêu của kinh tế thị trường định hướng xã hội chủ nghĩa ở Việt Nam là:", "options": {"A": "Phương thức để phát triển lực lượng sản xuất, xây dựng cơ sở vật chất - kỹ thuật của chủ nghĩa xã hội", "B": "Phương thức để phát triển lực lượng sản xuất, xây dựng cơ sở vật chất - kỹ thuật của chủ nghĩa xã hội; Nâng cao đời sống nhân dân, thực hiện \"dân giàu, nước mạnh, dân chủ, công bằng, văn minh\"", "C": "Không có đáp án đúng", "D": "Nâng cao đời sống nhân dân, thực hiện \"dân giàu, nước mạnh, dân chủ, công bằng, văn minh\""}, "answer": "B"}, {"n": 9, "q": "Cơ cấu kinh tế nhiều thành phần có vai trò gì?", "options": {"A": "Cho phép khai thác, sử dụng có hiệu quả các yếu tố sản xuất các nguồn lực và tiềm năng của nền kinh tế", "B": "Thúc đẩy kinh tế hàng hóa phát triển, khoa học, công nghệ phát triển nhanh", "C": "Làm cho năng suất lao động tăng, kinh tế tăng trưởng nhanh và hiệu quả", "D": "Tất cả đều đúng"}, "answer": "A"}, {"n": 10, "q": "Những hình thức phân phối phản ánh định hướng xã hội chủ nghĩa của nền kinh tế thị trường:", "options": {"A": "Phân phối theo phúc lợi", "B": "Tất cả đều sai", "C": "Phân phối theo lao động và hiệu quả kinh tế", "D": "Phân phối theo lao động và hiệu quả kinh tế; Phân phối theo phúc lợi"}, "answer": "D"}, {"n": 11, "q": "Nền kinh tế thị trường định hướng xã hội chủ nghĩa ở Việt Nam bao gồm các đặc trưng:", "options": {"A": "Đặc trưng chung vốn có của kinh tế thị trường", "B": "Đặc trưng riêng của Việt Nam", "C": "Đặc trưng của sản xuất tự nhiên, tự cung, tự cấp", "D": "Đặc trưng chung vốn có của kinh tế thị trường và đặc trưng riêng của Việt Nam"}, "answer": "D"}, {"n": 12, "q": "Phát triển kinh tế thị trường định hướng xã hội chủ nghĩa ở nước ta là:", "options": {"A": "Bước đi quan trọng nhằm xã hội hóa nền sản xuất xã hội", "B": "Bước đi tất yếu của của sự phát triển từ sản xuất nhỏ lên sản xuất lớn", "C": "Bước đi quá độ để đi lên chủ nghĩa xã hội", "D": "Tất cả đều đúng"}, "answer": "D"}, {"n": 13, "q": "Mô hình kinh tế khái quát trong thời kỳ quá độ ở nước ta là:", "options": {"A": "Kinh tế thị trường có sự quản lý của nhà nước", "B": "Kinh tế nhiều thành phần theo định hướng xã hội chủ nghĩa", "C": "Kinh tế thị trường định hướng xã hội chủ nghĩa", "D": "Kinh tế nhiều thành phần có sự quản lý của nhà nước"}, "answer": "C"}, {"n": 14, "q": "Nền kinh tế thị trường định hướng xã hội chủ nghĩa ở Việt Nam:", "options": {"A": "Kinh tế tư nhân giữ vai trò chủ đạo", "B": "Phải thực hiện gắn tăng trưởng kinh tế với công bằng xã hội; phát triển kinh tế đi đôi với phát triển văn hóa - xã hội", "C": "Phải thực hiện gắn tăng trưởng kinh tế với công bằng xã hội; phát triển kinh tế đi đôi với phát triển văn hóa - xã hội; thực hiện tiến bộ và công bằng xã hội ngay trong từng chính sách, chiến lược, quy hoạch, kế hoạch và từng giai đoạn phát triển của kinh tế thị trường", "D": "Phát triển kinh tế đi đôi với phát triển văn hóa - xã hội; thực hiện tiến bộ và công bằng xã hội ngay trong từng chính sách, chiến lược, quy hoạch, kế hoạch và từng giai đoạn phát triển của kinh tế thị trường"}, "answer": "C"}, {"n": 15, "q": "Kinh tế thị trường định hướng xã hội chủ nghĩa ở Việt Nam là:", "options": {"A": "Nền kinh tế có nhiều hình thức sở hữu, nhiều thành phần kinh tế, trong đó kinh tế nhà nước giữ vai trò chủ đạo, kinh tế tư nhân là một động lực quan trọng", "B": "Kinh tế tư nhân giữa vai trò chủ đạo", "C": "Kinh tế nhà nước, kinh tế tập thể cùng với kinh tế tư nhân là nòng cốt để phát triển một nền kinh tế độc lập tự chủ", "D": "Nền kinh tế có nhiều hình thức sở hữu, nhiều thành phần kinh tế, trong đó kinh tế nhà nước giữ vai trò chủ đạo, kinh tế tư nhân là một động lực quan trọng; Kinh tế nhà nước, kinh tế tập thể cùng với kinh tế tư nhân là nòng cốt để phát triển một nền kinh tế độc lập tự chủ"}, "answer": "D"}, {"n": 16, "q": "Điền vào chỗ trống: \"Kinh tế thị trường định hướng xã hội chủ nghĩa là nền kinh tế vận hành theo các ... đồng thời góp phần hướng tới từng bước xác lập một xã hội mà ở đó dân giàu, nước mạnh, dân chủ, công bằng, văn minh; có sự điều tiết của Nhà nước do Đảng Cộng sản Việt Nam lãnh đạo\"", "options": {"A": "Quy luật", "B": "Quy luật của thị trường", "C": "Cơ chế của thị trường", "D": "Cơ chế"}, "answer": "B"}, {"n": 17, "q": "Việt Nam sử dụng cơ chế thị trường cùng các hình thức và phương pháp quản lý của kinh tế thị trường là để:", "options": {"A": "Kích thích sản xuất, khuyến khích sự năng động, sáng tạo của người lao động", "B": "Giải phóng sức sản xuất, thúc đẩy công nghiệp hóa, hiện đại hóa", "C": "Bảo đảm từng bước xây dựng thành công chủ nghĩa xã hội", "D": "Tất cả đều đúng"}, "answer": "D"}, {"n": 18, "q": "Lý do phải thực hiện hoàn thiện thể chế kinh tế thị trường định hướng xã hội chủ nghĩa:", "options": {"A": "Do thể chế kinh tế thị trường định hướng xã hội chủ nghĩa ở Việt Nam còn chưa đồng bộ", "B": "Hệ thống thể chế còn chưa đầy đủ", "C": "Hệ thống thể chế còn kém hiệu lực, hiệu quả, kém đầy đủ các yếu tố thị trường và các loại thị trường", "D": "Tất cả đều đúng"}, "answer": "D"}, {"n": 19, "q": "Tìm đáp án sai", "options": {"A": "Thể chế kinh tế thị trường định hướng xã hội chủ nghĩa ở Việt Nam chưa đồng bộ", "B": "Thể chế kinh tế thị trường định hướng xã hội chủ nghĩa ở Việt Nam đã đồng bộ", "C": "Hệ thống thể chế còn chưa đầy đủ", "D": "Hệ thống thể chế còn kém hiệu lực, hiệu quả, kém đầy đủ các yếu tố thị trường và các loại thị trường"}, "answer": "B"}, {"n": 20, "q": "Vai trò của kinh tế tư nhân trong kinh tế thị trường định hướng xã hội chủ nghĩa ở Việt Nam là:", "options": {"A": "Kinh tế tư nhân giữ vai trò quan trọng", "B": "Kinh tế tư nhân giữa vai trò chủ đạo", "C": "Kinh tế tư nhân là một động lực quan trọng", "D": "Kinh tế tư nhân giữ vai trò chính"}, "answer": "C"}, {"n": 21, "q": "Thể chế là:", "options": {"A": "Là hệ thống quy tắc, luật pháp, bộ máy quản lý và cơ chế vận hành nhằm điều chỉnh hành vi của các chủ thể kinh tế, các hành vi sản xuất kinh doanh và các quan hệ kinh tế", "B": "Hệ thống đường lối, chủ trương, chiến lược, hệ thống luật pháp, chính sách quy định xác lập cơ chế vận hành, điều chỉnh chức năng, hoạt động, mục tiêu, phương thức hoạt động, các quan hệ lợi ích của các tổ chức, các chủ thể kinh tế nhằm hướng tới xác lập đồng bộ các yếu tố thị trường, các loại thị trường hiện đại theo hướng góp phần thúc đẩy dân giàu, nước mạnh, dân chủ, công bằng, văn minh", "C": "Những quy tắc, luật pháp, bộ máy quản lý và cơ chế vận hành nhằm điều chỉnh hành vi của con người trong một chế độ xã hội", "D": "Tất cả đều đúng"}, "answer": "C"}, {"n": 22, "q": "Thể chế kinh tế:", "options": {"A": "Là những quy tắc, luật pháp, bộ máy quản lý và cơ chế vận hành nhằm điều chỉnh các hoạt động của con người trong một chế độ xã hội", "B": "Là hệ thống quy tắc, luật pháp, bộ máy quản lý và cơ chế vận hành nhằm điều chỉnh hành vi của các chủ thể kinh tế, các hành vi sản xuất kinh doanh và các quan hệ kinh tế", "C": "Không có đáp án đúng", "D": "Tất cả đều đúng"}, "answer": "B"}, {"n": 23, "q": "Thể chế kinh tế thị trường định hướng xã hội chủ nghĩa là:", "options": {"A": "Hệ thống đường lối, chủ trương, chiến lược, hệ thống luật pháp, chính sách quy định xác lập cơ chế vận hành, điều chỉnh chức năng, hoạt động, mục tiêu, phương thức hoạt động, các quan hệ lợi ích của các tổ chức, các chủ thể kinh tế nhằm hướng tới xác lập đồng bộ các yếu tố thị trường, các loại thị trường hiện đại theo hướng góp phần thúc đẩy dân giàu, nước mạnh, dân chủ, công bằng, văn minh", "B": "Hệ thống quy tắc, luật pháp, bộ máy quản lý và cơ chế vận hành nhằm điều chỉnh hành vi của các chủ thể kinh tế, các hành vi sản xuất kinh doanh và các quan hệ kinh tế", "C": "Hệ thống quy tắc, luật pháp, bộ máy quản lý nhằm điều chỉnh hành vi của các chủ thể kinh tế, các quan hệ kinh tế", "D": "Không có đáp án đúng"}, "answer": "A"}, {"n": 24, "q": "Điền vào chỗ trống: \"Phát triển kinh tế thị trường ... là đường lối chiến lược nhất quán, là mô hình kinh tế tổng quát trong suốt thời kỳ quá độ lên chủ nghĩa xã hội ở Việt Nam\".", "options": {"A": "Có sự quản lý của nhà nước", "B": "Có sự quản lý của nhà nước xã hội chủ nghĩa", "C": "Định hướng xã hội chủ nghĩa", "D": "Tất cả đêu sai"}, "answer": "C"}, {"n": 25, "q": "Chọn phương án đúng:", "options": {"A": "Kinh tế thị trường là sản phẩm của văn minh nhân loại", "B": "Kinh tế thị trường là sản phẩm riêng có của chủ nghĩa tư bản", "C": "Kinh tế thị trường là một thất bại của lịch sử", "D": "Kinh tế thị trường là mô hình chung cho mọi quốc gia và mọi giai đoạn phát triển"}, "answer": "A"}, {"n": 26, "q": "Điền từ ngữ thích hợp vào chỗ chấm: Kinh tế thị trường định hướng xã hội chủ nghĩa là nền kinh tế vận hành theo các ...(1)... của thị trường, đồng thời góp phần hướng tới từng bước xác lập một xã hội mà ở đó dân giàu, nước mạnh, ...(2)..,: văn minh; có sự điều tiết của Nhà nước do Đảng Cộng sản Việt Nam ...(3)...", "options": {"A": "(1) nguyên tắc; (2) công bằng, dân chủ; (3) lãnh đạo", "B": "(1) quy luật; (2) công bằng, dân chủ; (3) quản lí", "C": "(1) quy luật; (2) dân chủ, công bằng; (3) lãnh đạo", "D": "(1) nguyên tắc; (2) dân chủ, công bằng; (3) lãnh đạo"}, "answer": "C"}, {"n": 27, "q": "Nền kinh tế thị trường định hướng xã hội chủ nghĩa ở Việt Nam với sự hoạt động kinh tế của các chủ thể, hướng tới góp phần xác lập một hệ giá trị toàn di ện bao gồm…", "options": {"A": "dân giàu, nước mạnh, dân chủ, công bằng, văn minh", "B": "phát triển, bình đẳng, dân chủ, đoàn kết, văn minh", "C": "dân giàu, tự chủ, tự do, công bằng, hiệu quả", "D": "hiệu quả, chất lượng, năng suất, tiến bộ, văn minh"}, "answer": "A"}, {"n": 28, "q": "Đảng ta khẳng định: Kinh tế thị trường định hướng xã hội chủ nghĩa là mô hình kinh tế tổng quát của thời kì quá độ lên chủ nghĩa xã hội ở nước ta, tại Đại hội đại biểu toàn quốc lần thứ mấy?", "options": {"A": "Đại hội đại biểu toàn quốc lần thứ VIII", "B": "Đại hội đại biểu toàn quốc lần thứ IX", "C": "Đại hội đại biểu toàn quốc lần thứ X", "D": "Đại hội đại biểu toàn quốc lần thứ XI"}, "answer": "B"}, {"n": 29, "q": "Kinh tế thị trường định hướng xã hội chủ nghĩa hướng tới phát triển lực lượng sản xuất, xây dựng cơ sở vật chất - kĩ thuật của chủ nghĩa xã hội; nâng cao đ ời s ống nhân dân, thực hiện “dân giàu, nước mạnh, dân ch ủ, công b ằng, văn minh” là nội dung thể hiện đặc trưng nào của kinh tế thị trường định hướng xã hội chủ nghĩa ở Việt Nam?", "options": {"A": "về quan hệ sở hữu", "B": "về quan hệ quản lí", "C": "về mục tiêu", "D": "về quan hệ phân phối"}, "answer": "C"}, {"n": 30, "q": "Khi đề cập đến sở hữu, hàm ý trong đó không bao gồm yếu tố nào dưới đây?", "options": {"A": "Chủ thể sở hữu", "B": "Tính chất sở hữu", "C": "Đối tượng sở hữu", "D": "Lợi ích từ đối tượng sở hữu"}, "answer": "B"}, {"n": 31, "q": "Sở hữu bao gồm những nội dung nào?", "options": {"A": "Kinh tế và pháp lí", "B": "Chủ thể sở hữu và đối tượng sở hữu", "C": "Kinh tế và quản lí", "D": "Chủ thể sở hữu và pháp lí"}, "answer": "A"}, {"n": 32, "q": "Sở hữu phản ánh việc chiếm hữu các yếu tố nào dưới đây?", "options": {"A": "Quá trình sản xuất và kết quả của lao động", "B": "Quá trình trao đổi và kết quả của lao động", "C": "Các nguồn lực của sản xuất và kết quả của lao động", "D": "Các nguồn lực đầu vào và tổ chức quản lí sản xuất"}, "answer": "C"}, {"n": 33, "q": "Thành phần kinh tế tư nhân dựa trên chế độ sở hữu nào?", "options": {"A": "Công hữu", "B": "Công cộng", "C": "Tư nhân", "D": "Tập thể"}, "answer": "C"}, {"n": 34, "q": "Điền từ ngữ thích hợp điền vào chỗ chấm: Trong nền kinh tế thị trường định hướng xã hội chủ nghĩa, ...(1),.. đóng vai trò chủ đạo, cùng với ...(2)... ngày càng trở thành nền tảng vững chắc của nền kinh tế quốc dân.", "options": {"A": "(1) kinh tế nhà nước; (2) kinh tế tư nhân", "B": "(1) kinh tế nhà nước; (2) kinh tế tập thể", "C": "(1) kinh tế tư nhân; (2) kinh tế tập thể", "D": "(1) kinh tế tư nhân; (2) kinh tế nhà nước"}, "answer": "B"}, {"n": 35, "q": "Nhận định nào dưới đây là sai khi nói về vị trí, quan hệ giữa các thành phần kinh tế?", "options": {"A": "Mỗi thành phần kinh tế đều là một bộ phận cấu thành của nền kinh tế quốc dân về mục tiêu", "B": "Các thành phần kinh tế cùng tồn tại và phát triển, đều bình đẳng trước pháp luật về quan hệ sở hữu và thành phàn kinh tế", "C": "Các chủ thể thuộc các thành phần kinh tế bình đẳng, họp tác, cạnh ừanh cùng phát triển theo pháp luật về quan hệ quản lí nền kinh tế", "D": "Các thành phần kinh tế tách biệt, đối lập nhau và không bình đẳng trước pháp luật Câu 20. Nhà nước quản lí và thực hành cơ chế quản lí là Nhà nước pháp quyền xã hội chủ nghĩa của nhân dân, do nhân dân, vì nhân dân dưới sự lãnh đạo của Đảng Cộng sản, chịu sự làm chủ và giám sát của nhân dân là nội dung thể hiện đặc trưng nào của nền kinh tế thị trường định hướng xã hội chủ nghĩa ở Việt Nam? về quan hệ phân phối"}, "answer": "D"}, {"n": 36, "q": "Quan hệ phân phối bị chi phối và quyết định bởi…", "options": {"A": "quan hệ giữa gắn tăng trưởng kinh tế với công bằng xã hội.", "B": "quan hệ quản lí nền kinh tế.", "C": "Quan hệ sản xuất và trao đổi.", "D": "quan hệ sở hữu về tư liệu sản xuất."}, "answer": "D"}, {"n": 37, "q": "Nội dung nào dưới đây không phải là tác dụng của việc thực hiện nhiều hình thức phân phối ở nước ta?", "options": {"A": "Thúc đẩy tăng trưởng kinh tế và tiến bộ xã hội", "B": "Góp phần cải thiện và nâng cao đời sống cho nhân dân", "C": "Bảo đảm công bằng xã hội trong sử dụng cắc nguồn lực kinh tế", "D": "Thực hiện lợi ích nhóm trong sử dụng các nguồn lực kinh tế"}, "answer": "D"}, {"n": 38, "q": "Những hình thức phân phối nào phản ánh định hướng xã hội chủ nghĩa của nền kinh tế thị trường ở Việt Nam?", "options": {"A": "Phân phối theo lao động và hiệu quả kinh tế, phân phối theo phúc lợi về mục tiêu", "B": "Phân phối theo mức độ đóng góp vốn và phân phối các yếu tố sản xuất về quan hệ giữa gắn tăng trưởng kinh tế với công bằng xã hội", "C": "Phân phối theo lao động, theo mức độ đóng góp vốn và phân phối theo phúc lợi về quan hệ phân phối", "D": "Phân phối theo quy mô vốn và hiệu quả kinh tế, phân phối theo phúc lợi 28. Đặc trưng nào phản ánh thuộc tính quan trọng mang tính định hướng xã hội ch ủ nghĩa của nền kinh tế thị trường ở Việt Nam? về quan hệ quản lí nền kinh tế"}, "answer": "A"}, {"n": 39, "q": "Hệ thống quy tắc, luật pháp, bộ máy quản lí và cơ chế vận hành nhằm điều chỉnh hành vi của các chủ thể kinh tế, các hành vi sản xuất kinh doanh và các quan hệ kinh tế là nội dung thể hiện khái niệm nào?", "options": {"A": "Cơ cấu kinh tế", "B": "Cơ cấu giai cấp", "C": "Thể chế kinh tế", "D": "Thể chế chính trị"}, "answer": "C"}, {"n": 40, "q": "Hệ thống đường lối, chủ trương chiến lược, hệ thống luật pháp, chính sách quy định xác lập cơ chế vận hành, điều chỉnh chức năng, hoạt đ ộng, m ục tiêu, ph ương th ức hoạt động, các quan hệ lợi ích của các tổ chức, các ch ủ th ể kinh t ế nh ằm h ướng t ới xác lập đồng bộ các yếu tố thị trường, các loại thị trường hiện đại theo hưởng góp phần thúc đẩy dân giàu, nước mạnh, dân chủ, công bằng, văn minh là nội dung thể hiện khái niệm nào dưới đây?", "options": {"A": "Thể chế kinh tế thị trường định hướng xã hội chủ nghĩa", "B": "Thể chế sở hữu của nền kinh tế thị trường", "C": "Thể chế chính trị của kinh tế thị trường định hướng xã hội chủ nghĩa", "D": "Thể chế kinh tế thị trường tư bản chủ nghĩa"}, "answer": "A"}, {"n": 41, "q": "Nội dung nào dưới đây không liên quan đến việc hoàn thiện thể chế về sở hữu trong nền kinh tế thị trường định hướng xã hội chủ nghĩa ở Việt Nam?", "options": {"A": "Thể chế hoá đầy đủ quyền tài sản của Nhà nước, tổ chức và cá nhân", "B": "Hoàn thiện pháp luật về quản lí, khai thác và sử dụng tài nguyên thiên nhiên", "C": "Hoàn thiện pháp luật về đầu tư vốn nhà nước, quản lí và sử dụng có hiệu quả tài sản công", "D": "Hoàn thiện thể chế để phát triển đồng bộ, vận hành thông suốt các loại thị trường"}, "answer": "D"}, {"n": 42, "q": "Nội dung nào dưới đây là SAI khi nói về việc hoàn thi ện thể chế phát tri ển các thành phần kinh tế, các loại hình doanh nghiệp?", "options": {"A": "Thực hiện nhất quán một chế độ pháp lí kinh doanh cho các doanh nghiệp, không phân biệt hình thức sở hữu và thành phần kinh tế", "B": "Mọi doanh nghiệp thuộc các thành phần kinh tế đều bình đẳng và cạnh tranh lành mạnh theo pháp luật", "C": "Thực hiện nhất quán một chế độ pháp lí kinh doanh cho các doanh nghiệp, có sự phân biệt hình thức sở hữu và thành phần kinh tế", "D": "Mọi doanh nghiệp thuộc các thành phần kinh tế đều hoạt động theo cơ chế thị trường"}, "answer": "C"}, {"n": 43, "q": "Việc hoàn thiện thể chế thu hút vốn đầu tư trực tiếp nước ngoài ở nước ta không được thực hiện theo hướng", "options": {"A": "chủ động lựa chọn các dự án đầu tư nước ngoài có chuyển giao công nghệ tiên tiến và quản trị hiện đại.", "B": "chủ động lựa chọn các dự án đầu tư nước ngoài có cơ sở nghiên cứu và phát triển công nghệ tại Việt Nam.", "C": "chủ động lựa chọn các dự án đầu tư nước ngoài tập trung vào các ngành công nghiệp nặng, khai thác tài nguyên thiên nhiên.", "D": "chủ động lựa chọn các dự án đầu tư nước ngoài có cam kết liên kết, hỗ trợ doanh nghiệp trong nước tham gia chuỗi giá trị toàn cầu."}, "answer": "C"}, {"n": 44, "q": "Sự thoả mãn nhu cầu của con người mà sự thoả mãn nhu cầu này phải được nhận thức và đặt trong mối quan hệ xã hội ứng với trình độ phát triển nhất đinh của nền sản xuất xã hội đó là nội dung thể hiện khái niệm nào?", "options": {"A": "Lợi ích", "B": "Giá trị sử dụng", "C": "Nhu cầu", "D": "Hưởng thụ"}, "answer": "A"}, {"n": 45, "q": "Về bản chất, lợi ích phản ánh mục đích và động cơ của các quan hệ kinh tế giữa các chủ thể trong nền sản xuất xã hội là", "options": {"A": "lợi ích xã hội", "B": "lợi ích tinh thần", "C": "lợi ích công cộng", "D": "lợi ích kinh tế"}, "answer": "D"}, {"n": 46, "q": "Khẳng định nào dưới đây là SAI khi nói về biểu hi ện c ủa lợi ích kinh tế?", "options": {"A": "Gắn với các chủ thể kinh tế khác nhau là những lợi ích giống nhau", "B": "Về lâu dài, đã tham gia vào hoạt động kinh tế thì lợi ích kinh tế là lợi ích quyết định", "C": "Trong nền kinh tế thị trường, ở đâu có hoạt động sản xuất kinh doanh, lao động, ở đó có quan hệ lợi ích và lợi ích kinh tế", "D": "Gắn vói các chủ thể kinh tế khác nhau là những lợi ích tương ứng"}, "answer": "A"}, {"n": 47, "q": "Khẳng định nào dưới đây là đúng khi nói về vai trò của lợi ích kinh tế đối với các chủ thể kinh tế - xã hội?", "options": {"A": "Lợi ích kinh tế là động lực gián tiếp của các chủ thể và hoạt động kinh tế - xã hội; là cơ sở thúc đẩy sự phát triển các lợi ích khác", "B": "Lợi ích kinh tế mang tính chủ quan và phụ thuộc vào sự phát triển của các lợi ích khác", "C": "Lợi ích kinh tế là động lực gián tiếp của các chủ thể và hoạt động kinh tế - xã hội; là động lực mạnh mẽ để phát triển kinh tế - xã hội", "D": "Lợi ích kinh tế là động lực trực tiếp của các chủ thể và hoạt động kinh tế - xã hội; là cơ sở thúc đẩy sự phát triển các lợi ích khác"}, "answer": "D"}, {"n": 48, "q": "Hình thức lợi ích nào là cơ sở thúc đẩy sự phát triển của các lợi ích khác?", "options": {"A": "Lợi ích xã hội", "B": "Lợi ích công cộng", "C": "Lợi ích tập thể", "D": "Lợi ích kinh tế"}, "answer": "D"}, {"n": 49, "q": "Điền từ ngữ thích hợp vào chỗ chấm: Việc theo đuổi những lợi ích kinh tế không chính đáng, không hợp lí, không hợp pháp sẽ…", "options": {"A": "đóng góp vào sự phát triển của nền kinh tế - xã hội.", "B": "gây trở ngại cho sự phát triển kinh tế - xã hội.", "C": "đem lại lợi ích kinh tế hợp pháp cho các chủ thể.", "D": "tạo ra động lực cho sự phát triển của các doanh nghiệp"}, "answer": "B"}, {"n": 50, "q": "Sự thiết lập những tương tác giữa con ng ười v ới con người, gi ữa các c ộng đồng người, giữa các tổ chức kinh tế, giữa các bộ phận họp thành nền kinh tế, giữa con người với tổ chức kinh tế, giữa quốc gia với phần còn lại của th ế gi ới nh ằm m ục tiêu xác lập các lợi ích kinh tế trong mối liên hệ với trình độ phát triển của lực lượng sản xuất và kiến trúc thượng tầng tương ứng của một giai đoạn phát triển xã hội nhất định là nội dung của khái niệm nào?", "options": {"A": "Lợi ích kinh tế", "B": "Quan hệ lợi ích kinh tế", "C": "Lợi ích vật chất", "D": "Quan hệ lợi ích tập thể"}, "answer": "B"}, {"n": 51, "q": "Quan hệ lợi ích kinh tế thống nhất với nhau vì…", "options": {"A": "một chủ thể có thể trở thành bộ phận cấu thành của chủ thể khác do đó lợi ích của chủ thể này được thực hiện thì lợi ích của chủ thể khác cũng được thực hiện.", "B": "các chủ thể hành động theo những phương thức khác nhau để thực hiện lợi ích của mình.", "C": "các chủ thể cạnh tranh với nhau; ngăn cản, làm tổn hại đến lợi ích của chủ thể khác để thực hiện lợi ích của mình.", "D": "một chủ thể càng thu được nhiều lợi ích kinh tế thì lợi ích của những chủ thể khác càng bị tổn hại."}, "answer": "A"}, {"n": 52, "q": "Khi nào thì quan hệ lợi ích kinh tế giữa doanh nghi ệp và xã h ội th ống nh ất v ới nhau?", "options": {"A": "Doanh nghiệp làm hàng giả, buôn lậu, trốn thuế", "B": "Doanh nghiệp cải tiến kĩ thuật, nâng cao chất lượng sản phẩm", "C": "Có các chính sách cản trở sự phát triển của doanh nghiệp", "D": "Doanh nghiệp xả thải gây ô nhiễm môi trường"}, "answer": "B"}, {"n": 53, "q": "Vì lợi ích của mình, các cá nhân hay doanh nghiệp có thể làm hàng giả, buôn lậu, trốn thuế. Khi đó, quan hệ lợi ích của cá nhân, doanh nghi ệp và l ợi ích c ủa xã h ội nh ư thế nào?", "options": {"A": "Mâu thuẫn với nhau", "B": "Thống nhất với nhau", "C": "Độc lập với nhau", "D": "Hợp tác với nhau"}, "answer": "A"}, {"n": 54, "q": "Trong các hình thức lợi ích kinh tế, lợi ích nào là c ơ sở, n ền t ảng c ủa các l ợi ích khác?", "options": {"A": "Lợi ích cá nhân", "B": "Lợi ích của nhóm", "C": "Lợi ích tập thể", "D": "Lợi ích"}, "answer": "A"}, {"n": 55, "q": "Yếu tố ảnh hưởng đến lợi ích kinh tế của các chủ thể sản xuất kinh doanh trên thị trường nội địa khi cạnh tranh với hàng hoá nước ngoài là…", "options": {"A": "hội nhập kinh tế quốc tế.", "B": "trình độ phát triển của lực lượng sản xuất.", "C": "địa vị của chủ thể trong hệ thống quan hệ sản xuất xã hội", "D": "chính sách phân phối thu nhập của nhà nước."}, "answer": "A"}, {"n": 56, "q": "Khẳng định nào dưới đây là đúng khi nói về vai trò của lợi ích xã hội đối với lợi ích cá nhân?", "options": {"A": "Lợi ích xã hội đóng vai trò định hướng cho lợi ích cá nhân và các hoạt động thực hiện lợi ích", "B": "Lợi ích xã hội đóng vai trò quyết định cho lợi ích cá nhân và các hoạt động thực hiện lợi ích cá nhân", "C": "Lợi ích xã hội đóng vai trò giám sát cho lợi ích cá nhân và các hoạt động thực hiện lợi ích cá nhân.", "D": "Lợi ích xã hội độc lập, tách biệt với lợi ích cá nhân và các ho ạt đ ộng th ực hi ện l ợi ích cá nhân"}, "answer": "A"}, {"n": 57, "q": "Lợi ích kinh tế của người sử dụng lao động thu được trong quá trình kinh doanh là…", "options": {"A": "chi phí", "B": "lợi nhuận", "C": "đầu tư", "D": "quy mô"}, "answer": "B"}, {"n": 58, "q": "Điều kiện quan trọng để thực hiện lợi ích kinh tế giữa người lao động và ng ười sử dụng lao động là…", "options": {"A": "gia tăng sự cạnh tranh trong quan hệ lợi ích giữa hai bên Mâu thuẫn với nhau", "B": "tạo lập sự thống nhất trong quan hệ lợi ích giữa hai bên Thống nhất với nhau", "C": "gia tăng mâu thuẫn trong quan hệ lợi ích giữa hai bên Hợp tác với nhau", "D": "giảm tiền lương của người lao động, tăng lợi nhuận của người sử dụng lao động Câu 68. Vì lợi ích của mình, người sử dụng lao động luôn tìm cách cắt giảm tới mức thấp nhất các khoản chi phí, trong đó có tiền lương của người lao động để tăng lợi nhuận. Điều này làm cho quan hệ lợi ích giữa người sử đụng lao động và người lao động nh ư th ế nào? Đồng thuận với nhau"}, "answer": "B"}, {"n": 59, "q": "Nghiệp đoàn là tổ chức bảo vệ quyền lợi của …", "options": {"A": "lao động làm thuê", "B": "người sử dụng lao động", "C": "người lao động", "D": "công nhân trong nhà máy"}, "answer": "B"}, {"n": 60, "q": "Các cá nhân, tổ chức nào dưới đây không phải là biểu hiện của lợi ích nhóm?", "options": {"A": "Các hiệp hội ngành nghề", "B": "Mô hình liên kết giữa doanh nghiệp kinh doanh bất động sản - ngân hàng thương mại - người mua nhà", "C": "Các nhóm dân cư chung một số lợi ích theo vùng, theo sở thích", "D": "Các tổ chức chính trị-xã hội"}, "answer": "D"}, {"n": 61, "q": "Khẳng định nào dưới đây là đúng khi nói về phương thức thực hiện lợi ích kinh tế trong các quan hệ lợi ích chủ yếu của n ền kinh t ế th ị tr ường đ ịnh h ướng xã h ội ch ủ nghĩa?", "options": {"A": "Thực hiện lợi ích kinh tế theo nguyên tắc thị trường; theo chính sách của nhà nước và vai trò của các tổ chức xã hội", "B": "Thực hiện lợi ích kinh tế theo các nguyên tắc của thị trường, chính sách của doanh nghiệp và vai trò của doanh nghiệp", "C": "Thực hiện lợi ích kinh tế theo chính sách của nhà nước và vai trò của các tổ chức xã hội, không theo nguyên tắc thị trường", "D": "Thực hiện lợi ích kinh tế theo nguyên tắc thị trường; không theo chính sách của nhà nước và"}, "answer": "A"}, {"n": 62, "q": "Vai trò của nhà nước trong việc bảo đảm hài hoà các quan hệ l ợi ích không th ể hiện ở nội dung nào dưới đây?", "options": {"A": "Bảo vệ lợi ích hợp pháp, tạo môi trường thuận lợi cho hoạt động tim kiếm lợi ích của các chủ thể kinh tế", "B": "Gia tăng xung đột lợi ích giữa cá nhân - doanh nghiệp - xã hội", "C": "Kiểm soát, ngăn ngừa các quan hệ lợi ích có ảnh hưởng tiêu cực đối với sự phát triển xã hội", "D": "Giải quyết những mâu thuẫn trong quan hệ lợi ích kinh tế"}, "answer": "B"}, {"n": 63, "q": "Theo lý luận, yếu tố nào quyết định sự tồn tại của kinh tế thị trường?", "options": {"A": "Sự ổn định chính trị", "B": "Ý chí lãnh đạo", "C": "Điều kiện kinh tế - xã hội khách quan", "D": "Chính sách đối ngoại"}, "answer": "C"}, {"n": 64, "q": "Vai trò của nhà nước trong đảm bảo hài hòa các quan hệ lợi ích là:", "options": {"A": "Kiểm soát, ngăn ngừa các quan hệ lợi ích cá nhân", "B": "Kiểm soát, ngăn ngừa các quan hệ lợi ích riêng tư", "C": "Kiểm soát, ngăn ngừa các quan hệ lợi ích có ảnh hưởng tiêu cực đến sự phát triển xã hội", "D": "Kiểm soát, ngăn ngừa các quan hệ lợi ích có tầm ảnh hưởng lớn"}, "answer": "C"}, {"n": 65, "q": "Sự thống nhất và mâu thuẫn về lợi ích kinh tế giữa những người sử dụng lao động biểu hiện tập trung ở:", "options": {"A": "Lợi tức cá nhân", "B": "Lợi nhuận bình quân", "C": "Lợi nhuận cá nhân", "D": "Không có đáp án đúng"}, "answer": "B"}];
+let mode = "practice", order = [], idx = 0, picked = {}, checkedPractice = {}, startAt = null, timerInt = null, finished = false;
+const EXAM_SECONDS = 65 * 60;
+const LETTERS = ["A","B","C","D"];
+
+function shuffle(arr){ for(let i=arr.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [arr[i],arr[j]]=[arr[j],arr[i]]; } return arr; }
+
+const HKEY = "quizHistory:" + location.pathname;
+function loadHist(){ try { return JSON.parse(localStorage.getItem(HKEY)) || []; } catch(e){ return []; } }
+function saveHist(e){ const h = loadHist(); h.push(e); try { localStorage.setItem(HKEY, JSON.stringify(h)); } catch(err){} }
+function fmtTime(t){ const d = new Date(t); const p = n => String(n).padStart(2,'0'); return p(d.getHours()) + ":" + p(d.getMinutes()) + " " + p(d.getDate()) + "/" + p(d.getMonth()+1) + "/" + d.getFullYear(); }
+function renderHistory(){
+  const h = loadHist();
+  const html = h.length ? ("<h3>Lịch sử làm bài — bạn đã làm " + h.length + " lần</h3>" + h.slice().reverse().slice(0,10).map((e, ri) => {
+    const n = h.length - ri;
+    return "<div class='hrow'><span>Lần " + n + " · " + fmtTime(e.t) + " · " + (e.mode === 'exam' ? "Thi thử" : "Luyện tập") + "</span><span><span style='color:#1d9d55;font-weight:600;'>Đúng " + e.right + "</span> · <span style='color:#d63b3b;font-weight:600;'>Sai " + (e.wrong + (e.blank||0)) + "</span> / " + e.total + " câu</span></div>";
+  }).join("") + "<div class='center' style='margin-top:10px;'><button class='btn ghost' style='padding:8px 16px;font-size:14px;' onclick='clearHist()'>Xóa lịch sử</button></div>") : "<h3>Lịch sử làm bài</h3><p style='font-size:14px;color:#5a6b80;'>Bạn chưa làm lần nào. Làm xong một lượt rồi nộp bài, kết quả đúng/sai của từng lần sẽ hiện ở đây.</p>";
+  const hs = document.getElementById('histStart'); if(hs){ hs.innerHTML = html; hs.classList.remove('hidden'); }
+  const hr = document.getElementById('histResult'); if(hr){ hr.innerHTML = h.length ? html : ""; hr.classList.toggle('hidden', !h.length); }
+}
+function clearHist(){ if(confirm("Xóa toàn bộ lịch sử làm bài trên máy này?")){ localStorage.removeItem(HKEY); renderHistory(); } }
+function goHome(){
+  finished = true; clearInterval(timerInt);
+  document.getElementById('screen-quiz').classList.add('hidden');
+  document.getElementById('screen-result').classList.add('hidden');
+  document.getElementById('screen-start').classList.remove('hidden');
+  renderHistory();
+  window.scrollTo({top:0});
+}
+
+function startQuiz(subset){
+  mode = document.querySelector('input[name="mode"]:checked') ? document.querySelector('input[name="mode"]:checked').value : mode;
+  let qs = subset ? subset.slice() : DATA.slice();
+  if(!subset && document.getElementById('shuffleQ').checked) shuffle(qs);
+  order = qs.map(q => {
+    let opts = LETTERS.filter(L => q.options[L] !== undefined && q.options[L] !== null && String(q.options[L]).trim() !== "").map(L => ({letter: L, text: q.options[L]}));
+    if(!subset && document.getElementById('shuffleA').checked) shuffle(opts);
+    return { n: q.n, q: q.q, note: q.note || "", options: opts, answerText: q.options[q.answer] };
+  });
+  idx = 0; picked = {}; checkedPractice = {}; finished = false;
+  document.getElementById('screen-start').classList.add('hidden');
+  document.getElementById('screen-result').classList.add('hidden');
+  document.getElementById('screen-quiz').classList.remove('hidden');
+  document.getElementById('btnSubmit').classList.remove('hidden');
+  startAt = Date.now();
+  clearInterval(timerInt); timerInt = setInterval(tick, 1000); tick();
+  render();
+}
+function tick(){
+  if(finished) return;
+  const el = Math.floor((Date.now()-startAt)/1000);
+  const t = document.getElementById('timer');
+  if(mode === 'exam'){
+    const left = Math.max(0, EXAM_SECONDS - el);
+    t.textContent = "⏱ Còn " + String(Math.floor(left/60)).padStart(2,'0') + ":" + String(left%60).padStart(2,'0');
+    if(left <= 0) submitQuiz();
+  } else {
+    t.textContent = "⏱ " + String(Math.floor(el/60)).padStart(2,'0') + ":" + String(el%60).padStart(2,'0');
+  }
+}
+function render(){
+  const item = order[idx];
+  document.getElementById('counter').textContent = "Câu " + (idx+1) + "/" + order.length;
+  document.getElementById('bar').style.width = ((idx+1)/order.length*100) + "%";
+  document.getElementById('qtext').textContent = item.q;
+  const box = document.getElementById('answers'); box.innerHTML = "";
+  item.options.forEach((o, i) => {
+    const b = document.createElement('button');
+    b.className = "ans";
+    b.innerHTML = '<span class="tag">' + LETTERS[i] + '.</span>' ;
+    b.appendChild(document.createTextNode(o.text));
+    if(picked[idx] === i) b.classList.add('sel');
+    if(mode === 'practice' && checkedPractice[idx]){
+      if(o.text === item.answerText) b.classList.add('right');
+      else if(picked[idx] === i) b.classList.add('wrong');
+    }
+    b.onclick = () => choose(i);
+    box.appendChild(b);
+  });
+  const fb = document.getElementById('feedback');
+  if(mode === 'practice' && checkedPractice[idx]){
+    const ok = picked[idx] !== undefined && item.options[picked[idx]].text === item.answerText;
+    fb.className = "feedback " + (ok ? "ok" : "bad");
+    fb.textContent = ok ? "Đúng rồi!" : "Chưa đúng. Đáp án đúng: " + item.answerText;
+  } else { fb.className = "feedback"; fb.textContent = ""; }
+  const nt = document.getElementById('qnote');
+  if(item.note && (mode === 'exam' || checkedPractice[idx])) { nt.style.display = "block"; nt.textContent = item.note; }
+  else if(item.note && mode === 'practice' && checkedPractice[idx]) { nt.style.display = "block"; nt.textContent = item.note; }
+  else { nt.style.display = "none"; }
+  document.getElementById('btnPrev').disabled = idx === 0;
+  document.getElementById('btnNext').disabled = idx === order.length - 1;
+  updateLive(); renderGrid();
+}
+function choose(i){
+  if(finished) return;
+  if(mode === 'practice' && checkedPractice[idx]) return;
+  picked[idx] = i;
+  if(mode === 'practice') checkedPractice[idx] = true;
+  render();
+}
+function updateLive(){
+  document.getElementById('scoreLive').textContent = "";
+}
+function go(d){ idx = Math.min(order.length-1, Math.max(0, idx + d)); render(); window.scrollTo({top:0, behavior:'smooth'}); }
+function toggleGrid(){ document.getElementById('grid').classList.toggle('hidden'); }
+function renderGrid(){
+  const g = document.getElementById('grid'); g.innerHTML = "";
+  order.forEach((it, i) => {
+    const b = document.createElement('button');
+    b.textContent = i + 1;
+    if(picked[i] !== undefined) b.classList.add('done');
+    if(i === idx) b.classList.add('cur');
+    b.onclick = () => { idx = i; render(); };
+    g.appendChild(b);
+  });
+}
+function submitQuiz(){
+  if(finished) return;
+  if(mode === 'practice'){ finish(); return; }
+  const un = order.length - Object.keys(picked).length;
+  if(un > 0 && !confirm("Bạn còn " + un + " câu chưa chọn đáp án. Nộp bài luôn nhé?")) return;
+  finish();
+}
+function finish(){
+  finished = true; clearInterval(timerInt);
+  let right = 0; const wrongIdx = [];
+  order.forEach((it, i) => {
+    const ok = picked[i] !== undefined && it.options[picked[i]].text === it.answerText;
+    if(ok) right++; else wrongIdx.push(i);
+  });
+  document.getElementById('screen-quiz').classList.add('hidden');
+  document.getElementById('screen-result').classList.remove('hidden');
+  document.getElementById('finalScore').textContent = right + "/" + order.length;
+  let answeredWrong = 0, blank = 0;
+  order.forEach((it, i) => { if(picked[i] === undefined) blank++; else if(it.options[picked[i]].text !== it.answerText) answeredWrong++; });
+  const bd = "<span class='ok'>Đúng: " + right + " câu</span> · <span class='bad'>Sai: " + answeredWrong + " câu</span>" + (blank ? " · <span class='skip'>Chưa làm: " + blank + " câu</span>" : "");
+  document.getElementById('finalBreakdown').innerHTML = bd;
+  document.getElementById('finalBreakdown2').innerHTML = bd;
+  if(order.length === DATA.length) saveHist({ t: Date.now(), mode: mode, total: order.length, right: right, wrong: answeredWrong, blank: blank });
+  renderHistory();
+  const pct = Math.round(right / order.length * 100);
+  document.getElementById('finalMsg').textContent = "Đúng " + pct + "%" + (wrongIdx.length ? " — xem lại " + wrongIdx.length + " câu sai ở dưới nhé." : " — xuất sắc, đúng hết!");
+  const btn = document.getElementById('btnRetryWrong');
+  btn.classList.toggle('hidden', wrongIdx.length === 0);
+  const rv = document.getElementById('review'); rv.innerHTML = wrongIdx.length ? "<h3 style='margin-bottom:6px;'>Các câu làm sai / chưa làm:</h3>" : "";
+  wrongIdx.forEach(i => {
+    const it = order[i];
+    const div = document.createElement('div'); div.className = "item";
+    const your = picked[i] === undefined ? "(chưa chọn)" : it.options[picked[i]].text;
+    div.innerHTML = "<b>Câu " + it.n + ":</b> " + it.q + "<br><span class='yours'>Bạn chọn: " + your + "</span><br><span class='correct'>Đáp án đúng: " + it.answerText + "</span>" + (it.note ? "<br><small style='color:#8a6d1a'>" + it.note + "</small>" : "");
+    rv.appendChild(div);
+  });
+  window.scrollTo({top:0});
+}
+function retryWrong(){
+  const wrongKeys = order.filter((it, i) => !(picked[i] !== undefined && it.options[picked[i]].text === it.answerText)).map(it => it.n + "|" + it.q);
+  const subset = DATA.filter(q => wrongKeys.includes(q.n + "|" + q.q));
+  mode = 'practice';
+  startQuiz(subset);
+}
+renderHistory();
+</script>
+<!-- QUIZ-GATE-START -->
+<style>
+#qg-overlay{position:fixed;inset:0;background:#f2f5fa;z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+#qg-box{background:#fff;border-radius:14px;box-shadow:0 4px 24px rgba(31,59,99,.15);max-width:420px;width:100%;padding:26px 22px;text-align:center}
+#qg-box h2{font-size:19px;color:#1f3b63;margin-bottom:8px}
+#qg-box p{font-size:14px;color:#5a6b80;margin-bottom:14px;line-height:1.5}
+#qg-box input{width:100%;padding:12px;border:1.5px solid #cfd9e6;border-radius:9px;font-size:15px;margin-bottom:10px}
+#qg-box button{width:100%;padding:13px;border:0;border-radius:9px;background:#1f5fa8;color:#fff;font-size:15px;font-weight:600;cursor:pointer;margin-bottom:8px}
+#qg-box button.secondary{background:#e8eef6;color:#1f3b63}
+#qg-msg{font-size:14px;min-height:20px;margin-bottom:8px}
+#qg-msg.err{color:#c0392b}#qg-msg.ok{color:#1e8449}
+#qg-watermark{position:fixed;right:10px;bottom:8px;z-index:99998;font-size:12px;color:rgba(31,59,99,.45);pointer-events:none;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+</style>
+<div id="qg-overlay"><div id="qg-box">
+<h2>Xác nhận người học</h2>
+<p id="qg-intro">Nhập họ tên của bạn để đăng ký vào làm bài. Sau khi được người bán xác nhận, bạn sẽ nhận mã riêng để kích hoạt trên thiết bị này.</p>
+<div id="qg-msg"></div>
+<input id="qg-name" placeholder="Họ và tên" autocomplete="name">
+<input id="qg-phone" placeholder="Số điện thoại (không bắt buộc)" autocomplete="tel">
+<input id="qg-code" placeholder="Mã kích hoạt" style="display:none;text-transform:uppercase">
+<button id="qg-register">Đăng ký vào làm bài</button>
+<button id="qg-have-code" class="secondary">Tôi đã có mã kích hoạt</button>
+<button id="qg-activate" style="display:none">Kích hoạt</button>
+</div></div>
+<script>
+(function(){
+var API="https://quiz-gate.quizgate-nam.workers.dev";
+var SUBJECT="ktct";var QUIZ="ktct-chuong5";
+function ls(k,v){if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}
+var deviceId=ls("qg_device");
+if(!deviceId){deviceId="d"+Math.random().toString(36).slice(2)+Date.now().toString(36);ls("qg_device",deviceId);}
+var msg=document.getElementById("qg-msg");
+function show(t,cls){msg.textContent=t;msg.className=cls||"";}
+function openQuiz(name){
+  var o=document.getElementById("qg-overlay");if(o)o.remove();
+  var w=document.createElement("div");w.id="qg-watermark";w.textContent="Bài làm của: "+name;
+  document.body.appendChild(w);
+}
+function post(path,data){
+  return fetch(API+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)})
+    .then(function(r){return r.json().then(function(j){return{status:r.status,body:j};});});
+}
+var session=ls("qg_session_"+SUBJECT);
+if(session){
+  post("/validate",{session:session,subject:SUBJECT,deviceId:deviceId}).then(function(res){
+    if(res.body.ok){openQuiz(res.body.name);}
+    else{localStorage.removeItem("qg_session_"+SUBJECT);show("Phiên đã hết hạn hoặc bị khóa, vui lòng đăng ký lại.","err");}
+  }).catch(function(){show("Không kết nối được hệ thống xác nhận, kiểm tra mạng rồi tải lại trang.","err");});
+}
+var nameInput=document.getElementById("qg-name");
+if(ls("qg_name"))nameInput.value=ls("qg_name");
+document.getElementById("qg-register").onclick=function(){
+  var name=nameInput.value.trim();
+  if(!name){show("Bạn nhập họ tên trước nhé.","err");return;}
+  ls("qg_name",name);
+  show("Đang gửi đăng ký...");
+  post("/register",{name:name,phone:document.getElementById("qg-phone").value.trim(),quiz:QUIZ,subject:SUBJECT,deviceId:deviceId})
+  .then(function(res){
+    if(res.body.status==="pending")show("Đã ghi nhận đăng ký của "+name+". Vui lòng chờ người bán xác nhận, sau đó bấm \"Tôi đã có mã kích hoạt\" để nhập mã.","ok");
+    else if(res.body.status==="approved")show("Bạn đã được xác nhận. Bấm \"Tôi đã có mã kích hoạt\" để nhập mã người bán gửi.","ok");
+    else if(res.body.status==="active")show("Thiết bị này đã kích hoạt. Nếu không vào được, liên hệ người bán.","ok");
+    else if(res.body.status==="locked")show("Tài khoản đã bị khóa. Liên hệ người bán.","err");
+    else show(res.body.error||"Có lỗi, thử lại sau.","err");
+  }).catch(function(){show("Không kết nối được hệ thống, kiểm tra mạng rồi thử lại.","err");});
+};
+document.getElementById("qg-have-code").onclick=function(){
+  document.getElementById("qg-code").style.display="block";
+  document.getElementById("qg-activate").style.display="block";
+  document.getElementById("qg-register").style.display="none";
+  this.style.display="none";
+  show("Nhập mã kích hoạt người bán đã gửi cho bạn.");
+};
+document.getElementById("qg-activate").onclick=function(){
+  var name=nameInput.value.trim();
+  var code=document.getElementById("qg-code").value.trim();
+  if(!name||!code){show("Nhập đủ họ tên và mã kích hoạt nhé.","err");return;}
+  ls("qg_name",name);
+  show("Đang kích hoạt...");
+  post("/activate",{name:name,code:code,subject:SUBJECT,deviceId:deviceId}).then(function(res){
+    if(res.body.ok){ls("qg_session_"+SUBJECT,res.body.session);openQuiz(res.body.name);}
+    else show(res.body.error||"Kích hoạt không thành công.","err");
+  }).catch(function(){show("Không kết nối được hệ thống, kiểm tra mạng rồi thử lại.","err");});
+};
+})();
+</script>
+<!-- QUIZ-GATE-END -->
+</body>
+</html>
